@@ -3,6 +3,7 @@ package com.edgar.order.customer.controller;
 import com.edgar.order.customer.dto.CreateCustomerRequest;
 import com.edgar.order.customer.dto.CustomerResponse;
 import com.edgar.order.customer.service.CustomerService;
+import com.edgar.order.security.jwt.JwtAuthenticationFilter;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.junit.jupiter.api.Test;
@@ -29,6 +30,9 @@ class CustomerControllerTest {
 
     @MockBean
     private CustomerService service;
+    
+    @MockBean
+    private JwtAuthenticationFilter jwtAuthenticationFilter;
 
     @Autowired
     private ObjectMapper objectMapper;
