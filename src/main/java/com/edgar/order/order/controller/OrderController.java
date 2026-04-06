@@ -34,8 +34,6 @@ public class OrderController {
 	        @RequestBody @Valid CreateOrderRequest request,
 	        Authentication authentication) {
 
-	    String username = authentication.getName();
-
 	    return ResponseEntity.ok(orderService.createOrder(request));
 	}
 	
