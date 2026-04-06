@@ -150,6 +150,7 @@ class OrderServiceTest {
         Order order = Order.builder()
                 .id(1L)
                 .status(OrderStatus.CREATED)
+                .customer(customer)
                 .build();
 
         when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
@@ -167,6 +168,7 @@ class OrderServiceTest {
         Order order = Order.builder()
                 .id(1L)
                 .status(OrderStatus.CREATED)
+                .customer(customer)
                 .build();
 
         when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
