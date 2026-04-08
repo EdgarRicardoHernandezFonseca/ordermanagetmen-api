@@ -15,6 +15,13 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+    # ✅ AQUÍ VA EL HEALTHCHECK
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   app:
     build: .
     container_name: order-api
@@ -30,9 +37,3 @@ services:
 
 volumes:
   postgres_data:
-
-healthcheck:
-  test: ["CMD-SHELL", "pg_isready -U postgres"]
-  interval: 10s
-  timeout: 5s
-  retries: 5
