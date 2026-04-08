@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:order-db
+    url: jdbc:h2:mem:testdb
     driver-class-name: org.h2.Driver
     username: sa
     password:
@@ -9,7 +9,6 @@ spring:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: create-drop
-    show-sql: false
 
   h2:
     console:

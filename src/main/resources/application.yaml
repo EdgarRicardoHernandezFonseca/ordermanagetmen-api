@@ -1,17 +1,9 @@
 spring:
-  application:
-    name: order-api
-
-  profiles:
-    active: local  # default (puedes cambiarlo)
-
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
-
-server:
-  port: 8080
-
-logging:
-  level:
-    org.springframework: INFO
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
